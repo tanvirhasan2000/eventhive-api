@@ -1,6 +1,8 @@
 
 import express, { Application, type Request, type Response } from "express";
-import { config } from "./config/env.js";
+import authRouter from "./modules/auth/auth.route.js";
+import eventRouter from "./modules/events/event.route.js";
+
 
 const app:Application = express()
 app.use(express.json());
@@ -14,5 +16,7 @@ app.get('/', (req:Request, res:Response) => {
     author: "ph",
   });
 })
+app.use("/api/v1/auth", authRouter)
+app.use("/api/v1/events",eventRouter)
 
 export default app;
